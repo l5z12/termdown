@@ -1,0 +1,41 @@
+[package]
+name = "termdown"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["L5Z12 <not@l5z12.dev>"]
+description = "A terminal markdown editor with Typora-style inline preview, Vim/Nano/Default keybindings, multi-document tabs, and TOML-based theming."
+readme = "README.md"
+homepage = "https://github.com/l5z12/termdown"
+repository = "https://github.com/l5z12/termdown"
+documentation = "https://docs.rs/termdown"
+license = "GPL-3.0-or-later"
+keywords = ["markdown", "editor", "tui", "terminal", "preview"]
+categories = ["command-line-utilities", "text-editors"]
+include = [
+    "src/**/*",
+    "tests/**/*",
+    "Cargo.toml",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_LICENSES",
+]
+
+[dependencies]
+ratatui = "0.29"
+crossterm = "0.28"
+tui-textarea = { version = "0.7", default-features = false, features = ["crossterm", "search"] }
+pulldown-cmark = { version = "0.12", default-features = false }
+anyhow = "1"
+dirs = "5"
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
